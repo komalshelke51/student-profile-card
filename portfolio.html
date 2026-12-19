@@ -1,0 +1,460 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Komal Shelke - Computer Engineering Student Portfolio">
+  <title>Komal Shelke | Portfolio</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080b16;
+      --surface: #11172a;
+      --surface-2: #151e35;
+      --text: #f4f7ff;
+      --muted: #aab5cc;
+      --cyan: #62e6f5;
+      --violet: #a78bfa;
+      --line: rgba(148, 163, 184, .18);
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(59, 130, 246, .14), transparent 28rem),
+        radial-gradient(circle at 90% 30%, rgba(139, 92, 246, .13), transparent 30rem),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+    a { text-decoration: none; }
+    .navbar {
+      background: rgba(8, 11, 22, .88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    .navbar-brand {
+      color: var(--text) !important;
+      font: 700 1.45rem "Space Grotesk", sans-serif;
+      letter-spacing: -.5px;
+    }
+    .navbar-brand span { color: var(--cyan); }
+    .navbar-nav { gap: 8px; }
+    .nav-link {
+      color: #cbd5e1 !important;
+      font-weight: 600;
+      font-size: .94rem;
+      padding: 9px 12px !important;
+      border-radius: 999px;
+      transition: .25s ease;
+    }
+    .nav-link:hover, .nav-link:focus {
+      color: var(--cyan) !important;
+      background: rgba(98, 230, 245, .09);
+    }
+    .navbar-toggler { border-color: var(--line); }
+    .navbar-toggler:focus { box-shadow: 0 0 0 .15rem rgba(98, 230, 245, .25); }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 110px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      background: rgba(98, 230, 245, .08);
+      border: 1px solid rgba(98, 230, 245, .25);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font: 700 clamp(2.8rem, 6vw, 5.3rem)/1.06 "Space Grotesk", sans-serif;
+      letter-spacing: -2.5px;
+      margin: 24px 0 14px;
+    }
+    .gradient-text {
+      background: linear-gradient(100deg, var(--cyan), #9b9cff 55%, #d6a7ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero h2 {
+      color: #d5def0;
+      font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+      font-weight: 600;
+    }
+    .hero-copy {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin: 22px 0 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn-main, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 12px;
+      padding: 13px 21px;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+    .btn-main {
+      color: #07111d;
+      background: linear-gradient(100deg, var(--cyan), #a5f3fc);
+      box-shadow: 0 10px 30px rgba(34, 211, 238, .18);
+    }
+    .btn-main:hover { color: #07111d; transform: translateY(-4px); box-shadow: 0 15px 35px rgba(34, 211, 238, .28); }
+    .btn-ghost { color: var(--text); border: 1px solid rgba(167, 139, 250, .55); background: rgba(167, 139, 250, .07); }
+    .btn-ghost:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-4px); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; color: #9eabc4; font-size: .92rem; }
+    .hero-meta i { color: var(--cyan); margin-right: 6px; }
+
+    .portrait-wrap { width: min(360px, 78vw); aspect-ratio: 1; margin: 20px auto; position: relative; }
+    .portrait-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(from 20deg, var(--cyan), #8b5cf6, #ec9cff, var(--cyan));
+      padding: 5px;
+      box-shadow: 0 0 55px rgba(98, 230, 245, .18);
+      animation: float 5s ease-in-out infinite;
+    }
+    .portrait-inner { width: 100%; height: 100%; border-radius: 50%; padding: 9px; background: var(--bg); }
+    .portrait-inner img {
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+      object-position: center; background: #202b42;
+    }
+    .portrait-caption {
+      position: absolute; right: -15px; bottom: 22px;
+      background: rgba(17, 23, 42, .94); border: 1px solid var(--line);
+      border-radius: 14px; padding: 11px 16px; color: #dce8fa;
+      box-shadow: 0 12px 35px rgba(0,0,0,.25); font-size: .9rem;
+    }
+    .portrait-caption i { color: var(--cyan); margin-right: 6px; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .section { padding: 95px 0; scroll-margin-top: 80px; }
+    .section-kicker { color: var(--cyan); text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 700; text-align: center; }
+    .section-title {
+      text-align: center; font: 700 clamp(2rem, 4vw, 3rem) "Space Grotesk", sans-serif;
+      margin: 8px 0 15px;
+    }
+    .section-subtitle { color: var(--muted); text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .panel {
+      height: 100%; padding: 30px; border-radius: 20px;
+      background: linear-gradient(145deg, rgba(21, 30, 53, .96), rgba(13, 18, 34, .96));
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 45px rgba(0,0,0,.16);
+      transition: .3s ease;
+    }
+    .panel:hover { transform: translateY(-7px); border-color: rgba(98, 230, 245, .48); box-shadow: 0 22px 50px rgba(0,0,0,.24); }
+    .panel h3, .panel h4 { color: var(--cyan); font: 700 1.25rem "Space Grotesk", sans-serif; margin-bottom: 14px; }
+    .panel p, .panel li { color: var(--muted); }
+    .icon-box {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      color: var(--cyan); background: rgba(98, 230, 245, .1);
+      border: 1px solid rgba(98, 230, 245, .2); border-radius: 14px;
+      font-size: 1.35rem; margin-bottom: 18px;
+    }
+    .education-date { display: inline-block; color: var(--cyan); font-size: .85rem; font-weight: 700; margin-bottom: 9px; }
+    .skill-card { text-align: center; padding: 22px 12px; border-radius: 16px; background: rgba(17, 23, 42, .9); border: 1px solid var(--line); transition: .25s; height: 100%; }
+    .skill-card:hover { transform: translateY(-5px); border-color: var(--cyan); background: rgba(98, 230, 245, .07); }
+    .skill-card i { display: block; font-size: 1.7rem; color: var(--cyan); margin-bottom: 8px; }
+    .skill-card span { color: #e4eaf5; font-weight: 700; }
+    .project-number { color: rgba(98, 230, 245, .5); font: 700 2.3rem "Space Grotesk", sans-serif; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+    .project-tags span { color: #cbd5e1; border: 1px solid var(--line); background: rgba(255,255,255,.035); padding: 5px 10px; border-radius: 999px; font-size: .8rem; }
+    .resume-panel { text-align: center; padding: 45px 25px; }
+    .resume-panel .icon-box { margin: 0 auto 18px; width: 65px; height: 65px; font-size: 1.8rem; }
+    .contact-link { color: var(--cyan); overflow-wrap: anywhere; }
+    .contact-link:hover { color: white; }
+    .contact-row { display: flex; align-items: center; gap: 13px; text-align: left; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .contact-row:last-child { border-bottom: 0; }
+    .contact-row i { color: var(--cyan); font-size: 1.25rem; width: 25px; }
+    footer { border-top: 1px solid var(--line); padding: 26px 12px; color: #8794ad; text-align: center; background: rgba(8,11,22,.7); }
+    footer span { color: var(--cyan); }
+
+    @media (max-width: 991px) {
+      .navbar-nav { padding: 14px 0 5px; }
+      .nav-link { display: inline-block; }
+      .hero { min-height: auto; padding-top: 85px; text-align: center; }
+      .hero-copy { margin-left: auto; margin-right: auto; }
+      .hero-actions, .hero-meta { justify-content: center; }
+      .portrait-wrap { margin-top: 45px; }
+    }
+    @media (max-width: 575px) {
+      .section { padding: 70px 0; }
+      .panel { padding: 24px; }
+      .portrait-caption { right: -4px; }
+      .hero h1 { letter-spacing: -1.5px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Komal<span>.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#portfolioMenu"
+        aria-controls="portfolioMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="portfolioMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home -->
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <span class="eyebrow"><i class="bi bi-stars"></i> Welcome to my portfolio</span>
+          <h1>Hi, I'm<br><span class="gradient-text">Komal Shelke</span></h1>
+          <h2>Computer Engineering Student</h2>
+          <p class="hero-copy">
+            I am passionate about programming, technology, and web development.
+            I enjoy learning new concepts, strengthening my technical skills, and
+            turning ideas into practical projects.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-main"><i class="bi bi-grid"></i> Explore Projects</a>
+            <a href="#contact" class="btn-ghost"><i class="bi bi-send"></i> Get in Touch</a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="bi bi-mortarboard"></i> Computer Engineering</span>
+            <span><i class="bi bi-geo-alt"></i> Nashik, Maharashtra</span>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="portrait-wrap">
+            <div class="portrait-ring">
+              <div class="portrait-inner">
+                <!-- Keep your photo at images/my img.jpeg, or update this path -->
+                <img src="images/profile photo.png" alt="Portrait of Komal Shelke">
+              </div>
+            </div>
+            <div class="portrait-caption"><i class="bi bi-code-slash"></i> Learning • Building • Growing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-kicker">A little about me</div>
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">A curious learner with an interest in building useful technology.</p>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="panel">
+            <div class="row align-items-center g-4">
+              <div class="col-md-2 text-center">
+                <div class="icon-box mx-auto"><i class="bi bi-person-workspace"></i></div>
+              </div>
+              <div class="col-md-10">
+                <h3>Komal Sandip Shelke</h3>
+                <p class="mb-0">
+                  I am a Computer Engineering student at MET BKC Institute of Engineering, Nashik.
+                  I have completed a Diploma in Computer Technology and am currently pursuing
+                  my second year of B.E. Computer Engineering. I am interested in programming,
+                  web development, and exploring technologies through hands-on projects.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-kicker">My academic background</div>
+      <h2 class="section-title">Education</h2>
+      <p class="section-subtitle">The learning journey that is building my technical foundation.</p>
+      <div class="row g-4 justify-content-center">
+        <div class="col-lg-5">
+          <div class="panel">
+            <div class="icon-box"><i class="bi bi-award"></i></div>
+            <span class="education-date">Completed</span>
+            <h3>Diploma in Computer Technology</h3>
+            <p class="mb-0">Completed Diploma in Computer Technology.</p>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="panel">
+            <div class="icon-box"><i class="bi bi-mortarboard"></i></div>
+            <span class="education-date">Currently Pursuing</span>
+            <h3>B.E. Computer Engineering</h3>
+            <p class="mb-1">MET BKC Institute of Engineering, Nashik</p>
+            <p class="mb-0">Second Year</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-kicker">What I work with</div>
+      <h2 class="section-title">Technical Skills</h2>
+      <p class="section-subtitle">Technologies and fundamentals I am learning and practising.</p>
+      <div class="row g-3">
+        <div class="col-6 col-md-3"><div class="skill-card"><i class="bi bi-filetype-html"></i><span>HTML</span></div></div>
+        <div class="col-6 col-md-3"><div class="skill-card"><i class="bi bi-filetype-css"></i><span>CSS</span></div></div>
+        <div class="col-6 col-md-3"><div class="skill-card"><i class="bi bi-bootstrap"></i><span>Bootstrap</span></div></div>
+        <div class="col-6 col-md-3"><div class="skill-card"><i class="bi bi-code-square"></i><span>C</span></div></div>
+        <div class="col-6 col-md-3"><div class="skill-card"><i class="bi bi-braces"></i><span>C++</span></div></div>
+        <div class="col-6 col-md-3"><div class="skill-card"><i class="bi bi-cup-hot"></i><span>Java</span></div></div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-kicker">What I have been building</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">A selection of academic and personal projects I have worked on.</p>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <article class="panel">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="icon-box"><i class="bi bi-heart-pulse"></i></div>
+              <span class="project-number">01</span>
+            </div>
+            <h3>Smart IoT-Based Healthcare Monitoring System</h3>
+            <p>
+              An IoT-based healthcare project using ESP32 and sensors to monitor
+              selected health parameters and display readings for demonstration.
+            </p>
+            <div class="project-tags"><span>ESP32</span><span>IoT</span><span>Sensors</span><span>Thinger.io</span></div>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="panel">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="icon-box"><i class="bi bi-buildings"></i></div>
+              <span class="project-number">02</span>
+            </div>
+            <h3>CampusConnect</h3>
+            <p>
+              A student-focused website concept designed to bring useful
+              campus-related information and resources together in one place.
+            </p>
+            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Web Design</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume -->
+  <section class="section" id="resume">
+    <div class="container">
+      <div class="section-kicker">My profile at a glance</div>
+      <h2 class="section-title">Resume</h2>
+      <p class="section-subtitle">Explore my education, skills, and project experience.</p>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="panel resume-panel">
+            <div class="icon-box"><i class="bi bi-file-earmark-person"></i></div>
+            <h3>My Resume</h3>
+            <p>Download my resume to learn more about my academic background and skills.</p>
+            <!-- Place your resume PDF inside a folder named pdf and name it resume.pdf -->
+            <a href="pdf/resume.pdf" target="_blank" rel="noopener" class="btn-ghost me-2 mb-2">
+              <i class="bi bi-eye"></i> View Resume
+            </a>
+            <a href="pdf/resume.pdf" download="Komal_Shelke_Resume.pdf" class="btn-main mb-2">
+              <i class="bi bi-download"></i> Download Resume
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-kicker">Let's connect</div>
+      <h2 class="section-title">Contact Me</h2>
+      <p class="section-subtitle">Feel free to reach out for learning opportunities, collaboration, or project discussions.</p>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="panel">
+            <div class="contact-row">
+              <i class="bi bi-envelope"></i>
+              <div><strong>Email</strong><br><a class="contact-link" href="mailto:komalshelke2007@gmail.com">komalshelke2007@gmail.com</a></div>
+            </div>
+            <div class="contact-row">
+              <i class="bi bi-linkedin"></i>
+              <div><strong>LinkedIn</strong><br>
+                <!-- Replace # with your actual public LinkedIn profile URL -->
+                <a class="contact-link" href="https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact_info%3BRDuMjKPDQ%2BqJea5vgnRTwQ%3D%3D" target="_blank" rel="noopener"> LinkedIn profile</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <i class="bi bi-github"></i>
+              <div><strong>GitHub Repository</strong><br>
+                <a class="contact-link" href="https://github.com/komalshelke51" target="_blank" rel="noopener">https://github.com/komalshelke51</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="mb-0">Designed & built by <span>Komal Shelke</span> · © 2026 All Rights Reserved</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+
